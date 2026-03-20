@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eid Mubarak - Best Wishes</title>
+    <link href="https://fonts.googleapis.com/css?family=Roboto:400,900" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Pacifico" rel="stylesheet">
+    
+    <style>
+        /* Basic Styles jate assets folder chharao cholte pare */
+        body { margin: 0; padding: 0; background: #fdfdfd; font-family: 'Roboto', sans-serif; text-align: center; overflow-x: hidden; }
+        .main { padding: 20px; }
+        .red { color: #e91e63; }
+        .black { color: #333; }
+        .green { color: #4caf50; }
+        .blue { color: #2196f3; }
+        .wishText { font-family: 'Pacifico', cursive; font-size: 24px; color: #ff5722; }
+        .wishing { font-size: 22px; margin: 15px 0; color: #555; }
+        .eid { font-size: 35px; font-weight: 900; line-height: 1.2; text-shadow: 2px 2px #ddd; }
+        .content { line-height: 1.8; font-weight: bold; }
+        .name { margin-top: 30px; background: #f1f1f1; padding: 20px; border-radius: 10px; }
+        input[type="text"] { padding: 10px; border: 1px solid #ccc; border-radius: 5px; width: 80%; max-width: 300px; }
+        .btn { padding: 10px 20px; background: #e91e63; color: #fff; border: none; border-radius: 5px; cursor: pointer; margin-top: 10px; }
+        #share { margin-top: 20px; display: none; }
+    </style>
+
+    <script type="text/javascript">
+        var bits = 80; var speed = 33; var bangs = 5;
+        var colours = new Array("#03f", "#f03", "#0e0", "#93f", "#0cf", "#f93", "#f0c");
+        var bangheight = new Array(); var intensity = new Array(); var colour = new Array();
+        var Xpos = new Array(); var Ypos = new Array(); var dX = new Array(); var dY = new Array();
+        var stars = new Array(); var decay = new Array(); var swide = 800; var shigh = 600; var boddie;
+
+        function addRVLoadEvent(funky) {
+            var oldonload = window.onload;
+            if (typeof (oldonload) != 'function') window.onload = funky;
+            else window.onload = function () { if (oldonload) oldonload(); funky(); }
+        }
+
+        addRVLoadEvent(light_blue_touchpaper);
+
+        function light_blue_touchpaper() {
+            if (document.getElementById) {
+                var i;
+                boddie = document.createElement("div");
+                boddie.style.position = "fixed"; boddie.style.top = "0px"; boddie.style.left = "0px";
+                boddie.style.overflow = "visible"; boddie.style.width = "1px"; boddie.style.height = "1px";
+                document.body.appendChild(boddie);
+                set_width();
+                for (i = 0; i < bangs; i++) { write_fire(i); launch(i); setInterval('stepthrough(' + i + ')', speed); }
+            }
+        }
+
+        function write_fire(N) {
+            stars[N + 'r'] = createDiv('|', 12); boddie.appendChild(stars[N + 'r']);
+            for (var i = bits * N; i < bits + bits * N; i++) { stars[i] = createDiv('*', 13); boddie.appendChild(stars[i]); }
+        }
+
+        function createDiv(char, size) {
+            var div = document.createElement("div");
+            div.style.font = size + "px monospace"; div.style.position = "absolute";
+            div.appendChild(document.createTextNode(char)); return (div);
+        }
+
+        function launch(N) {
+            colour[N] = Math.floor(Math.random() * colours.length);
+            Xpos[N + "r"] = swide * 0.5; Ypos[N + "r"] = shigh - 5;
+            bangheight[N] = Math.round((0.5 + Math.random()) * shigh * 0.4);
+            dX[N + "r"] = (Math.random() - 0.5) * swide / bangheight[N];
+            stars[N + "r"].style.color = colours[colour[N]];
+        }
+
+        function bang(N) {
+            var i, Z, A = 0;
+            for (i = bits * N; i < bits + bits * N; i++) {
+                Z = stars[i].style; Z.left = Xpos[i] + "px"; Z.top = Ypos[i] + "px";
+                if (decay[i]) decay[i]--; else A++;
+                if (decay[i] == 15) Z.fontSize = "7px"; else if (decay[i] == 7) Z.fontSize = "2px";
+                else if (decay[i] == 1) Z.visibility = "hidden";
+                Xpos[i] += dX[i]; Ypos[i] += (dY[i] += 1.25 / intensity[N]);
+            }
+            if (A != bits) setTimeout("bang(" + N + ")", speed);
+        }
+
+        function stepthrough(N) {
+            var i, M, Z; var oldx = Xpos[N + "r"]; var oldy = Ypos[N + "r"];
+            Xpos[N + "r"] += dX[N + "r"]; Ypos[N + "r"] -= 4;
+            if (Ypos[N + "r"] < bangheight[N]) {
+                M = Math.floor(Math.random() * 3 * colours.length); intensity[N] = 5 + Math.random() * 4;
+                for (i = N * bits; i < bits + bits * N; i++) {
+                    Xpos[i] = Xpos[N + "r"]; Ypos[i] = Ypos[N + "r"];
+                    dY[i] = (Math.random() - 0.5) * intensity[N];
+                    dX[i] = (Math.random() - 0.5) * (intensity[N] - Math.abs(dY[i])) * 1.25;
+                    decay[i] = 16 + Math.floor(Math.random() * 16);
+                    Z = stars[i]; Z.style.color = colours[i % colours.length];
+                    Z.style.fontSize = "13px"; Z.style.visibility = "visible";
+                }
+                bang(N); launch(N);
+            }
+            stars[N + "r"].style.left = oldx + "px"; stars[N + "r"].style.top = oldy + "px";
+        }
+
+        window.onresize = set_width;
+        function set_width() {
+            swide = (document.documentElement.clientWidth) ? document.documentElement.clientWidth : 800;
+            shigh = (document.documentElement.clientHeight) ? document.documentElement.clientHeight : 600;
+        }
+
+        function nameFn() {
+            event.preventDefault();
+            var name = document.getElementsByName("name")[0].value;
+            document.querySelector(".wishText").innerHTML = name;
+            document.getElementById("share").style.display = "block";
+            document.getElementById("sharetxt").innerHTML = window.location.href + "?n=" + name;
+        }
+    </script>
+</head>
+
+<body>
+    <div class="main">
+        <div class="child">
+            <p class="red" style="padding-top: 20px;">&hearts;
+                <span class="wishText">Fuad</span>&hearts;</p>
+            <p class="wishing"> Wishing You <br>in Advance</p>
+            <p class="eid">&hearts;Happy&hearts; <br>&hearts;Eid-ul-Fitr&hearts;</p>
+            
+            <p class="content" style="padding-top: 20px; font-size: 17px;">
+                <span class="red">May you be guided by</span><br>
+                <span class="black">Your faith in Allah</span><br>
+                <span class="green">Shine in his divine blessing!</span><br>
+                <span class="blue">Sending you warm wishes on Eid</span><br>
+                <span class="red">&hearts;</span>
+                <span>Happy Eid</span>
+                <span class="red">&hearts;</span>
+            </p>
+        </div>
+
+        <div class="name">
+            <form onsubmit="nameFn()">
+                <input type="text" name="name" placeholder="Enter Your Name">
+                <br>
+                <button class="btn" type="submit">Create your wish</button>
+            </form>
+            <div id="share">
+                <p>Copy the link and share it with your friends:</p>
+                <div id="sharetxt" style="word-break: break-all; font-weight: bold; color: blue;"></div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
